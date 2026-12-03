@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Day 5 Practice</title>
+</head>
+<body>
+<h1>Day 5 Practice</h1>
+<p id="output">Look at the Console (F12).</p>
+
+<p id="score">checking score</p>
+<input id="score_box" type="number" placeholder="Enter your score"></input>
+<button onclick="checkScore()">Check Score</button>
+
+<p id="age">checking age</p>
+<input id="age_box" type="number" placeholder="Enter your age"></input>
+<button onclick="checkAge()">Check Age</button>
+
+<br><br>
+<input id="name_box" type="text" placeholder="Enter your name"></input>
+<button onclick="printName()">Print Name</button>
+
+<br><br>
+<button onclick="changeColor()">Change Color</button>
+<p>Tip: you can also press the "c" key.</p>
+
+<br><br>
+<button onclick="resetColor()">Reset Color</button>
+<p>Tip: you can also press the "r" key.</p>
+
+<script>
+  
+  function checkScore(){
+    let score = Number(document.getElementById("score_box").value); // parse the value
+    let result = "";
+    if(score >= 90){
+      result = "Excellent!";
+    } 
+    else if (score >= 50) {
+      result = "Good job!";
+    } 
+    else {
+      result = "Keep learning.";
+    }
+    
+    console.log(result);
+    document.getElementById("score").innerText = result;
+  }
+
+  function checkAge(){
+    let age = Number(document.getElementById("age_box").value); // parse the value
+    let result = "";
+    if(age >= 60){
+      result = "Senior!";
+    } 
+    else if (age >= 18) {
+      result = "Adult!";
+    } 
+    else {
+      result = "Child";
+    }
+    
+    console.log(result);
+    document.getElementById("age").innerText = result;
+  }
+ 
+  function printName(){
+    let name = document.getElementById("name_box").value
+    if(name !== ""){
+      for(let i = 0; i<10;i++){
+        console.log(name);
+      }
+    }
+  }
+
+  function changeColor(){
+    document.body.style.backgroundColor = "red";
+  }
+
+  function resetColor(){
+    document.body.style.backgroundColor = "white";
+  }
+
+  document.addEventListener("keydown", function(event) {
+    
+    if (event.target.tagName === "INPUT") {
+      return;   // you are typing in a box, so stop here
+    }
+
+    
+    const key = event.key.toLowerCase();
+
+    if (key === "c") {
+      changeColor();
+    }
+    if (key === "r") {
+      resetColor();
+    }
+  });
+
+
+  for (let i = 0; i < 5; i++) {
+    console.log("Cube number " + i);
+  }
+  const colors = ["red", "blue", "green"];
+  for (let i = 0; i < colors.length; i++) {
+    console.log("index " + i + " color " + colors[i]);
+  }
+  const emp = {
+      name: "Dev",
+      city: "Jaipur",
+      age: 20
+  };
+
+  console.log(emp.name);   // Dev
+  console.log(emp.city);
+
+  const people = [
+    {
+      name: "Dev",
+      city: "Jaipur",
+      age: 20
+    },
+    {
+      name: "Dev1",
+      city: "Delhi",
+      age: 25
+    }
+  ];
+
+  for (let i = 0; i < people.length; i++) {
+    console.log(people[i].name + " is from " + people[i].city);
+  } 
+</script>
+</body>
+</html>
