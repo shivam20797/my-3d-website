@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>My Practice Page</title>
+<style>
+  body {
+    background-color: #fff;
+    color: #333;
+    font-family: Arial, sans-serif;
+  
+  }
+
+  h1, h2 {
+    color: #000;
+  }
+
+  p {
+  color: green;
+  }
+
+  li {
+  color: #ff6600;
+ 
+  }
+
+  button {
+    background-color: #44aaff;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    
+  }
+
+  button:hover {
+    background-color: #ff4444;
+  }
+</style>
+
+</head>
+
+
+<body>
+
+<h1>Hello, I am learning web design</h1>
+<p>This is my first paragraph.</p>
+
+<h2>Introduction</h2>
+<ul>
+  <li>My name is dev</li>
+  <li>I am from Jaipur</li>
+  <li>My hobbies is writing code</li>
+</ul>
+
+<h2>My goals</h2>
+<ul>
+  <li>Learn HTML</li>
+  <li>Build a 3D website</li>
+  <li>Learn Python and AI</li>
+</ul>
+
+
+<a href="https://github.com">Go to GitHub</a>
+<br><br>
+<input id="nameBox" type="text" placeholder="Type your name">
+<button onclick="counter()">Click me</button>
+<button onclick="resetCount()">Reset</button>
+<p id="message">Nothing happened yet.</p>
+
+<script>
+  
+  let count = 0;
+
+  function counter(){
+    count = count + 1;
+    showName();
+  }
+  function showName() {
+    let typed = document.getElementById("nameBox").value;
+
+    if (typed === "") {
+      typed = "friend";
+    }
+
+    document.getElementById("message").innerText = "Hello " + typed + "! You clicked " + count + " times.";
+  }
+
+  function resetCount() {
+    count = 0;
+    document.getElementById("message").innerText = "Count reset to 0.";
+  }
+
+
+
+</script>
+
+</body>
+</html>
